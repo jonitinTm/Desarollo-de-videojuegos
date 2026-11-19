@@ -1,0 +1,14 @@
+- Enemigo volador (1) - Path finding (q detecte cuando el jugador este cerca)
+- Enemigo caminador (1) - Path finding (q detecte cuando el jugador este cerca)
+- Spawn de enemigos
+- Enemigo que puede morir
+- Q se vea Path finding en pantalla en modo debug
+- F5 para guardar juego
+- F6 para cargar ultimo guardado
+- Check points
+- Audio (al matar enemigos, saltar, etc...)
+
+- Enemigo que salte entre plataformas
+- Habilidades jugador
+- Enemigo no te puede ver a través de la pared
+- Arreglar bugs
