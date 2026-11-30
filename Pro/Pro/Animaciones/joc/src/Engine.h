@@ -19,12 +19,6 @@ class Scene;
 class Map;
 // L04: TODO 1: Add a forward declaration to the EntityManager class
 class EntityManager;
-
-
-
-
-
-
 // L08: TODO 2: Add Physics Module
 class Physics;
 

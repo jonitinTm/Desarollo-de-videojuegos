@@ -9,13 +9,10 @@
 // Add forward declaration to avoid circular dependency
 class PhysBody;
 
-
-//Definimos todos lo¡a
 enum class EntityType
 {
 	PLAYER,
 	ITEM,
-	ENEMY,
 	UNKNOWN
 };
 
