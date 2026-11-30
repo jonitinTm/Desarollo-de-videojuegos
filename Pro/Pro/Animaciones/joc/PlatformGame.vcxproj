@@ -163,6 +163,7 @@ xcopy /Y "$(ProjectDir)config.xml" "$(OutDir)"</Command>
     <Xml Include="config.xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="src\Animation.cpp" />
     <ClCompile Include="src\Audio.cpp" />
     <ClCompile Include="src\Engine.cpp" />
@@ -183,6 +184,7 @@ xcopy /Y "$(ProjectDir)config.xml" "$(OutDir)"</Command>
     <ClCompile Include="src\Window.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Enemy.h" />
     <ClInclude Include="src\Animation.h" />
     <ClInclude Include="src\Audio.h" />
     <ClInclude Include="src\Engine.h" />
