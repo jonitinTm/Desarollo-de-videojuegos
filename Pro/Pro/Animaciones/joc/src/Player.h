@@ -45,9 +45,8 @@ public:
 	SDL_Texture* texture;
 	int texW, texH;
 
-	//Guardar/Cargar partida
-	bool SaveState(const char* path);
-	bool LoadState(const char* path);
+
+
 
 
 
