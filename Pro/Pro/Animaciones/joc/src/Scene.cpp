@@ -68,10 +68,6 @@ bool Scene::Update(float dt)
 	//   - camera.x / camera.y are float (SDL_FRect), so just assign the result.
 	float camSpeed = 200.0f;
 
-
-
-
-
 	if(Engine::GetInstance().input->GetKey(SDL_SCANCODE_UP) == KEY_REPEAT)
 		Engine::GetInstance().render->camera.y -= camSpeed * dt;
 
@@ -86,6 +82,26 @@ bool Scene::Update(float dt)
 	// Mostrar y esconder menu
 	if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_H) == KEY_DOWN)
 		showHelp = !showHelp;
+
+	//Guardar/Cargar partida
+	if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_F5) == KEY_DOWN)
+	{
+		saveMsgOk = player->SaveState(savePath);
+		saveMsg = saveMsgOk ? "GAME SAVED (F5)" : "CANNOT SAVE NOW";
+		saveMsgTimer = 1.5f;
+	}
+
+	if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_F6) == KEY_DOWN)
+	{
+		saveMsgOk = player->LoadState(savePath);
+		saveMsg = saveMsgOk ? "GAME LOADED (F6)" : "NO SAVE FOUND (F5 to save)";
+		saveMsgTimer = 1.5f;
+	}
+
+	if (saveMsgTimer > 0.0f)
+		saveMsgTimer -= dt;
+
+
 	return true;
 }
 
@@ -175,6 +191,11 @@ bool Scene::PostUpdate()
 		SDL_RenderDebugText(r, 15.0f, 80.0f, "F8  Vsync on/off");
 		SDL_RenderDebugText(r, 15.0f, 90.0f, "Shift	Roll");
 		SDL_SetRenderScale(r, 1.0f, 1.0f);
+
+		//Guardar/Cargar partida
+		SDL_RenderDebugText(r, 15.0f, 90.0f, "Shift	Roll");
+		SDL_RenderDebugText(r, 15.0f, 100.0f, "F5  Save game");
+		SDL_RenderDebugText(r, 15.0f, 110.0f, "F6  Load game");
 	}
 
 
@@ -188,7 +209,16 @@ bool Scene::PostUpdate()
 		SDL_SetRenderScale(r, 1.0f, 1.0f);    
 	}
 
-
+	//Guardar/Cargar partida
+	if (saveMsgTimer > 0.0f)
+	{
+		SDL_Renderer* r = Engine::GetInstance().render->renderer;
+		SDL_SetRenderScale(r, 2.0f, 2.0f);
+		if (saveMsgOk) SDL_SetRenderDrawColor(r, 80, 255, 80, 255);
+		else           SDL_SetRenderDrawColor(r, 255, 80, 80, 255);
+		SDL_RenderDebugText(r, 5.0f, 20.0f, saveMsg.c_str());
+		SDL_SetRenderScale(r, 1.0f, 1.0f);
+	}
 
 
 

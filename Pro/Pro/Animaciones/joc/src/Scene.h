@@ -37,4 +37,12 @@ private:
 	std::shared_ptr<Player> player;
 	//Menu ayuda
 	bool showHelp = false;
+
+	//Guardar/Cargar partida
+	const char* savePath = "save_game.xml";
+	std::string saveMsg;
+	float saveMsgTimer = 0.0f;
+	bool saveMsgOk = true;
+
+
 };
