@@ -1,11 +1,11 @@
 - Enemigo volador (1) - Path finding (q detecte cuando el jugador este cerca)
 - Enemigo caminador (1) - Path finding (q detecte cuando el jugador este cerca)
-- Spawn de enemigos
+- Spawn de enemigos (COMO SE PONE EL SPAWN DE ENEMIGOS EN EL TILE?)
 - Enemigo que puede morir
 - Q se vea Path finding en pantalla en modo debug
 - F5 para guardar juego (HECHO)
 - F6 para cargar ultimo guardado (HECHO)
-- Check points
+- Check points (SE PUEDE PONER CON EL TILE?)
 - Audio (al matar enemigos, saltar, etc...)
 
 - Enemigo que salte entre plataformas
