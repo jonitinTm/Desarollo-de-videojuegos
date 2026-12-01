@@ -9,6 +9,10 @@
 #include "Entity.h"
 #include "Item.h"
 #include "Map.h"
+#include "Enemy.h"
+
+//Recordar, que es esto lo que hace que las cosas se dibujen en la pantalla
+//Mira..., fatal...
 
 Scene::Scene() : Module()
 {
@@ -35,6 +39,25 @@ bool Scene::Awake()
 	// L08: TODO 4: Create an item through the entity manager
 	std::shared_ptr<Item> item = std::dynamic_pointer_cast<Item>(Engine::GetInstance().entityManager->CreateEntity(EntityType::ITEM));
 	item->position = Vector2D(150, 200);
+
+
+
+
+
+	//   |
+	//   |
+	//   |
+	//   V
+	//Creacion del dibujado del enemigo
+
+	std::shared_ptr<Enemy> walker = std::dynamic_pointer_cast<Enemy>(Engine::GetInstance().entityManager->CreateEntity(EntityType::ENEMY));
+	walker->position = Vector2D(190.0f, 1625.0f);
+
+
+	std::shared_ptr<Enemy> bat = std::dynamic_pointer_cast<Enemy>(Engine::GetInstance().entityManager->CreateEntity(EntityType::ENEMY));
+	bat->position = Vector2D(190.0f, 1625.0f);
+	bat->flies = true;
+	bat->target = player;
 	return ret;
 }
 

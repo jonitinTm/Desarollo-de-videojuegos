@@ -584,6 +584,25 @@ void Player::OnCollision(PhysBody* physA, PhysBody* physB)
 		LOG("Collision PLATFORM");
 		break;
 	}
+	case ColliderType::ENEMY:
+	{
+		//N Hacemos que detecte lo que este debajo del jugador
+		int px, py, ex, ey;
+
+		physA->GetPosition(px, py);//jugador
+		physB->GetPosition(ex, ey);//enemigo
+
+		if (py < ey - 10)
+		{
+			physB->listener->Destroy();
+			Engine::GetInstance().physics->SetYVelocity(pbody, -jumpSpeed * 0.7f);
+		}
+		else
+		{
+			TakeDamage();
+		}
+		break;
+	}
 	case ColliderType::ITEM:
 		
 		//Play the coin pickup sound effect 
