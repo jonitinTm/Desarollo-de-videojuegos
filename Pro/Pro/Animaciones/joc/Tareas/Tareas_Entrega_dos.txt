@@ -3,8 +3,8 @@
 - Spawn de enemigos
 - Enemigo que puede morir
 - Q se vea Path finding en pantalla en modo debug
-- F5 para guardar juego
-- F6 para cargar ultimo guardado
+- F5 para guardar juego (HECHO)
+- F6 para cargar ultimo guardado (HECHO)
 - Check points
 - Audio (al matar enemigos, saltar, etc...)
 
