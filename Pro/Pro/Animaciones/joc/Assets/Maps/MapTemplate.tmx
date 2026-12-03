@@ -6575,6 +6575,10 @@
   </data>
  </layer>
  <layer id="10" name="Navigation" width="109" height="59">
+  <properties>
+   <property name="Draw" type="bool" value="false"/>
+   <property name="Navigation" type="bool" value="true"/>
+  </properties>
   <data>
    <tile gid="49"/>
    <tile gid="49"/>

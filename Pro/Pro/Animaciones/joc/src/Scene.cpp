@@ -70,6 +70,8 @@ bool Scene::Start()
 	Engine::GetInstance().map->Load("Assets/Maps/", "MapTemplate.tmx");
 	
 	
+
+
 	//spawn
 	if (Engine::GetInstance().map->HasSpawnPoint())
 		player->SetSpawnPoint(Engine::GetInstance().map->GetSpawnPoint());

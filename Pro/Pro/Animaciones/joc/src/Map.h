@@ -118,6 +118,14 @@ public:
 	// L07: TODO 8: Translate tile coordinates (i, j) into world (pixel) coordinates
 	Vector2D MapToWorld(int i, int j) const;
 
+
+
+	//NUEVO Aqui vamos hacer la conversion que usara nuestro pathfinding: De pixeles a casillas
+	Vector2D WorldToMap(int x, int y) const;
+	//NUevo, para el Pathfinding, hacemosmos que se pregunte si la casilla es una paret o no
+	bool IsSolid(int i, int j) const;
+
+
 	// L09: TODO 2: Implement function to the Tileset based on a tile id
 	const TileSet* GetTilesetFromTileId(int gid) const;
 

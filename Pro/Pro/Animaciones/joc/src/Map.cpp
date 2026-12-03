@@ -337,3 +337,39 @@ Vector2D Map::GetMapSizeInPixels() {
 	return mapSize;
 }
 
+
+
+//Nuevo Programamos la conversion
+Vector2D Map::WorldToMap(int x, int y) const
+{
+
+	//creamos el vector que haremos return
+	Vector2D ret;
+
+
+	//le asignamos el valor a cada componente, ya transformado
+
+	ret.setX((float)(x / mapData.tileWidth));
+	ret.setY((float) (y/ mapData.tileHeight));
+
+	return ret;
+}
+
+
+
+
+//Logica de como detecta si hay una casilla paret
+
+bool Map::IsSolid(int i, int j) const
+{
+
+//Obviamente si esta fuera de los limites del mapa
+
+
+	if (i < 0 || j < 0 || i >= mapData.width || j >= mapData.height) return true;
+
+
+
+
+
+}
